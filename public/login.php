@@ -1,5 +1,5 @@
 <?php
-// Secure session initialization - MUST be at the very top
+// Secure session initialization
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password = htmlspecialchars(strip_tags($_POST['password'] ?? ''));
 
         if (empty($username) || empty($password)) {
-            $error = 'Empty Inputs. Please provide both username and password.';
+            $error = 'Please provide both username and password.';
         } else {
             $login = new Logincontroller($username, $password);
             $role = $login->loginUser();
@@ -44,7 +44,6 @@ if (isset($_SESSION['userID']) && isset($_SESSION['userRole'])) {
     exit();
 }
 
-// Get error from URL if redirected
 if (isset($_GET['error'])) {
     $error = htmlspecialchars($_GET['error']);
 }
@@ -57,6 +56,7 @@ if (isset($_GET['error'])) {
     <meta name="description" content="Chef Jose POS System - Employee Login">
     <meta name="robots" content="noindex, nofollow">
     <title>Chef Jose - Employee Login</title>
+    <link rel="stylesheet" href="resources/fontawesome-free-5.15.4-web/css/all.css">
     <style>
         * {
             margin: 0;
@@ -65,8 +65,8 @@ if (isset($_GET['error'])) {
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -74,193 +74,266 @@ if (isset($_GET['error'])) {
             padding: 20px;
         }
 
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+        }
+
         .login-container {
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            max-width: 400px;
-            width: 100%;
-            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .login-header {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            padding: 40px 30px;
             text-align: center;
-            margin-bottom: 30px;
+            color: white;
         }
 
-        .logo {
-            width: 60px;
-            height: 60px;
-            background: #8B4513;
-            border-radius: 50%;
+        .login-logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 15px;
-            color: white;
-            font-weight: bold;
-            font-size: 24px;
+            font-size: 35px;
         }
 
         .login-header h1 {
-            color: #333;
-            font-size: 24px;
-            margin-bottom: 5px;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
         }
 
         .login-header p {
-            color: #666;
             font-size: 14px;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .login-content {
+            padding: 40px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
-        label {
+        .form-group label {
             display: block;
             margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
             color: #333;
-            font-weight: 500;
-            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        input[type="text"],
-        input[type="password"] {
+        .form-group input {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-            transition: border-color 0.3s;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #fafafa;
         }
 
-        input[type="text"]:focus,
-        input[type="password"]:focus {
+        .form-group input:focus {
             outline: none;
-            border-color: #8B4513;
-            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+            border-color: #2c2c2c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(44, 44, 44, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
         }
 
         .error-message {
-            background-color: #f8d7da;
-            color: #721c24;
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            border: 1px solid #f5c6cb;
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message i {
+            flex-shrink: 0;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
             font-size: 14px;
         }
 
-        .login-btn {
+        .form-footer a {
+            color: #2c2c2c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .form-footer a:hover {
+            opacity: 0.7;
+        }
+
+        .login-button {
             width: 100%;
-            padding: 12px;
-            background: #8B4513;
+            padding: 14px;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .login-btn:hover {
-            background: #6B3410;
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(44, 44, 44, 0.3);
         }
 
-        .login-btn:active {
-            background: #5C2D0E;
+        .login-button:active {
+            transform: translateY(0);
         }
 
-        .forgot-password {
+        .login-footer {
             text-align: center;
-            margin-top: 15px;
+            padding: 30px;
+            background: #fafafa;
+            border-top: 1px solid #e0e0e0;
         }
 
-        .forgot-password a {
-            color: #8B4513;
-            text-decoration: none;
+        .login-footer p {
+            color: #666;
             font-size: 13px;
+            margin-bottom: 10px;
         }
 
-        .forgot-password a:hover {
-            text-decoration: underline;
-        }
-
-        .back-home {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .back-home a {
-            color: #8B4513;
+        .login-footer a {
+            color: #2c2c2c;
             text-decoration: none;
-            font-size: 13px;
+            font-weight: 600;
+            transition: opacity 0.2s;
         }
 
-        .back-home a:hover {
-            text-decoration: underline;
+        .login-footer a:hover {
+            opacity: 0.7;
         }
 
         @media (max-width: 480px) {
             .login-container {
+                border-radius: 0;
+            }
+
+            .login-header {
                 padding: 30px 20px;
             }
 
             .login-header h1 {
-                font-size: 20px;
+                font-size: 24px;
+            }
+
+            .login-content {
+                padding: 30px 20px;
+            }
+
+            .login-footer {
+                padding: 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <div class="login-header">
-            <div class="logo">CJ</div>
-            <h1>Chef Jose</h1>
-            <p>Employee Login Portal</p>
-        </div>
-
-        <?php if (!empty($error)): ?>
-            <div class="error-message"><?php echo $error; ?></div>
-        <?php endif; ?>
-
-        <form method="POST" action="">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input 
-                    type="text" 
-                    id="username" 
-                    name="username" 
-                    required 
-                    autofocus
-                    placeholder="Enter your username"
-                    autocomplete="username"
-                >
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="image/logo.png" alt="Chef Jose" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h1>Chef Jose POS</h1>
+                <p>Employee Portal</p>
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input 
-                    type="password" 
-                    id="password" 
-                    name="password" 
-                    required 
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                >
+            <div class="login-content">
+                <?php if (!empty($error)): ?>
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <?php echo $error; ?>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST" action="login.php" novalidate>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="form-footer">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer;">
+                            <input type="checkbox" name="remember" style="width: auto; border: none; cursor: pointer;">
+                            Remember me
+                        </label>
+                        <a href="forgot-password.php">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" name="submit" class="login-button">Sign In</button>
+                </form>
             </div>
 
-            <button type="submit" name="submit" class="login-btn">Sign In</button>
-        </form>
-
-        <div class="forgot-password">
-            <a href="forgot-password.php">Forgot your password?</a>
-        </div>
-
-        <div class="back-home">
-            <a href="index.php">← Back to Home</a>
+            <div class="login-footer">
+                <p>Need help? Contact your administrator</p>
+                <a href="index.php">← Back to Home</a>
+            </div>
         </div>
     </div>
 </body>

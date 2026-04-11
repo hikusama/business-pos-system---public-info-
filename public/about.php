@@ -27,16 +27,17 @@ require_once '../function.php';
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-logo">
-                <a href="index.php">
-                    <img src="image/logo.png" alt="Chef Jose Logo" class="logo-img">
-                    <span>Chef Jose</span>
-                </a>
+                <img src="image/logo.png" alt="Chef Jose" class="logo-img">
+                <span class="brand-name">CHEF JOSE</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span><span></span><span></span>
             </div>
             <ul class="nav-menu">
                 <li><a href="index.php" class="nav-link">Home</a></li>
-                <li><a href="products.php" class="nav-link">Products</a></li>
+                <li><a href="products.php" class="nav-link">Menu</a></li>
                 <li><a href="about.php" class="nav-link active">About</a></li>
-                <li><a href="../index.php" class="nav-link btn-login">Login</a></li>
+                <li><a href="login.php" class="nav-link nav-login">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -44,7 +45,7 @@ require_once '../function.php';
     <!-- Page Header -->
     <div class="page-header">
         <h1>About Chef Jose</h1>
-        <p>Excellence in Restaurant Management</p>
+        <p>Premium Restaurant Management Excellence</p>
     </div>
 
     <!-- About Section -->
