@@ -51,7 +51,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-logo">
-                <img src="image/logo.png" alt="Chef Jose" class="logo-img">
+                <img src="../image/logo.png" alt="Chef Jose" class="logo-img">
                 <span class="brand-name">CHEF JOSE</span>
             </div>
             <div class="nav-toggle" id="navToggle">
@@ -61,7 +61,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                 <li><a href="index.php" class="nav-link">Home</a></li>
                 <li><a href="products.php" class="nav-link active">Menu</a></li>
                 <li><a href="about.php" class="nav-link">About</a></li>
-                <li><a href="login.php" class="nav-link nav-login">Login</a></li>
+                <li><a href="../index.php" class="nav-link nav-login">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -101,8 +101,13 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                 <div class="products-grid">
                     <?php foreach ($products as $product): ?>
                         <div class="product-card">
-                            <div class="product-image">
-                                <i class="fas fa-utensils"></i>
+                            <div class="product-image-wrapper">
+                                <?php 
+                                    $productName = strtolower(str_replace(' ', '', $product['name']));
+                                    $imagePath = "../image/stockImg/{$productName}.png";
+                                    $fallbackImage = "../image/stockImg/cappuccino.png";
+                                ?>
+                                <img src="<?php echo $imagePath; ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" class="product-image" onerror="this.src='<?php echo $fallbackImage; ?>'">
                                 <span class="badge">Available</span>
                             </div>
                             <div class="product-details">

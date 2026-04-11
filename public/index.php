@@ -38,7 +38,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-logo">
-                <img src="image/logo.png" alt="Chef Jose" class="logo-img">
+                <img src="../image/logo.png" alt="Chef Jose" class="logo-img">
                 <span class="brand-name">CHEF JOSE</span>
             </div>
             <div class="nav-toggle" id="navToggle">
@@ -48,7 +48,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="products.php" class="nav-link">Menu</a></li>
                 <li><a href="about.php" class="nav-link">About</a></li>
-                <li><a href="login.php" class="nav-link nav-login">Login</a></li>
+                <li><a href="../index.php" class="nav-link nav-login">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -82,8 +82,8 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                                 <?php 
                                     // Try to find matching image from stockImg folder
                                     $productName = strtolower(str_replace(' ', '', $product['name']));
-                                    $imagePath = "image/stockImg/{$productName}.png";
-                                    $fallbackImage = "image/stockImg/cappuccino.png";
+                                    $imagePath = "../image/stockImg/{$productName}.png";
+                                    $fallbackImage = "../image/stockImg/cappuccino.png";
                                 ?>
                                 <img src="<?php echo $imagePath; ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" class="product-image" onerror="this.src='<?php echo $fallbackImage; ?>'">
                                 <div class="product-overlay">
@@ -155,7 +155,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                         <li><a href="index.php">Home</a></li>
                         <li><a href="products.php">Menu</a></li>
                         <li><a href="about.php">About</a></li>
-                        <li><a href="login.php">Login</a></li>
+                        <li><a href="../index.php">Login</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
