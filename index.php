@@ -206,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <div class="login-container">
         <div class="login-header">
-            <img src="image/logoround.png" alt="St Rocks Coffee House" class="logo">
+            <img src="public/resources/logoround.png" alt="St Rocks Coffee House" class="logo">
             <h1>ST ROCKS COFFEE HOUSE</h1>
             <p>Staff Login</p>
         </div>
