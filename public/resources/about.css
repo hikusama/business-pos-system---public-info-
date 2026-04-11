@@ -13,7 +13,10 @@
     --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.15);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
+html{
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 #ffffff;
+}
 * {
     margin: 0;
     padding: 0;
@@ -69,7 +72,7 @@ html, body {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 32px;
+    gap: 48px;
     align-items: center;
 }
 
@@ -186,7 +189,7 @@ html, body {
 .about-features {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 48px;
 }
 
 .features-list {

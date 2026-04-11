@@ -1844,7 +1844,7 @@
 .loadingScComboForm,
 .data-products {
     height: fit-content;
-    max-height: 18rem;
+    max-height: 10rem;
     display: flex;
     flex-direction: column;
     gap: .5rem;

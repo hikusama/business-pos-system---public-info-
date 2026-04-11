@@ -45,6 +45,11 @@
     color: black;
     background-color: rgb(255 104 3 / 44%);
 }
+#addCs:hover {
+    background-color: rgb(255 104 3 / 74%);
+    transition: .3s;
+    cursor: pointer;
+}
 
 .monokai_mode  .main-dir-link button,
 .monokai_mode #users ol {

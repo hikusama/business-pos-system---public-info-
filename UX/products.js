@@ -49,6 +49,16 @@ $(document).ready(function () {
 
     // validation front-end product Edit 
 
+    $(".comboAdd-form-cont").on("click", function (e) {
+        // e.stopPropagation();
+        $('.comboAdd-form-inner .exit').trigger("click");        
+        $('#overlay_prod').hide();
+    });
+    $("#overlay_prod").on("click", function () {
+        $(this).hide();
+        $('.comboAdd-form-inner .exit').trigger("click");        
+    });
+
     $(".myproducts").on("change", "#editProductForm select", function (e) {
         e.preventDefault()
         $(".myproducts #editProductForm .actr").html(`<i class="fas fa-check-square"></i> Validate`)

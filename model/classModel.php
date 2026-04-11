@@ -1,6 +1,6 @@
 <?php
-require_once "../Connection/dbh.php";
-require_once "../function.php";
+require_once __DIR__ . "/../connection/dbh.php";
+require_once __DIR__ . "/../function.php";
 
 class Model extends Connection
 {
@@ -125,11 +125,19 @@ class Model extends Connection
 
     public function getName($id)
     {
+        // Validate input
+        if (empty($id) || !is_numeric($id)) {
+            return null;
+        }
 
         $stmt = $this->connect()->prepare('SELECT * FROM user WHERE userID = ?;');
         $stmt->execute([$id]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
+        // Check if user exists
+        if ($user === false) {
+            return null;
+        }
 
         $ad = "SELECT name as pname FROM admin WHERE userID = ?;";
         $em = "SELECT fName as pname FROM employees WHERE userID = ?;";
@@ -139,10 +147,19 @@ class Model extends Connection
         } else if ($user["userRole"] === "Admin") {
             $sql = $ad;
         }
+        
+        // Check if sql was set
+        if (empty($sql)) {
+            return null;
+        }
+        
         $stmt2 = $this->connect()->prepare($sql);
 
         if ($stmt2->execute([$id])) {
             $userRoleName = $stmt2->fetch(PDO::FETCH_ASSOC);
+            if ($userRoleName === false) {
+                return null;
+            }
             return [
                 "rL" => $user["userRole"],
                 "rN" => $userRoleName["pname"]
@@ -1971,7 +1988,7 @@ class Model extends Connection
             $sql = "SELECT * FROM combo WHERE comboId = ?";
         } else {
             echo "Something went wrong...";
-            return null;
+            return [];
         }
         $pdo = $this->connect();
         $stmt = $pdo->prepare($sql);
@@ -1983,7 +2000,7 @@ class Model extends Connection
         if ($rows) {
             return $rows;
         } else {
-            return null;
+            return [];
         }
     }
 
@@ -2057,7 +2074,7 @@ class Model extends Connection
     }
 
 
-    function getOrderItemsLastId(): int
+    function getOrderItemsLastId()
     {
         $sql = "SELECT orderID FROM orders ORDER BY orderID DESC LIMIT 1";
         $stmt = $this->connect()->prepare($sql);

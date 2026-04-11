@@ -25,8 +25,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $rows = $historyOBJ->getOrderRecordControll();
         $uid = $rows[0]["userID"];
         $tenredByInfo = $historyOBJ->getName($uid);
-        $tenderedByRole = $tenredByInfo["rL"];
-        $tenderedBy = $tenredByInfo["rN"];
+        
+        // Handle null response
+        if ($tenredByInfo === null) {
+            $tenderedByRole = 'Unknown';
+            $tenderedBy = 'Unknown';
+        } else {
+            $tenderedByRole = $tenredByInfo["rL"];
+            $tenderedBy = $tenredByInfo["rN"];
+        }
+        
         if(isset($_SESSION['insert'])){
             unset($_SESSION['insert']);
         }

@@ -1,9 +1,9 @@
 <?php
 
-include '../Connection/dbh.php';
-include '../Model/classModel.php';
-include '../Controller/productController.php';
-require_once "../function.php";
+include __DIR__ . '/../connection/dbh.php';
+include __DIR__ . '/../Model/classModel.php';
+include __DIR__ . '/../Controller/productController.php';
+require_once __DIR__ . "/../function.php";
 isAdminRole();
 
 

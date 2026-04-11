@@ -523,7 +523,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $obj = new cashierController(null, null, null);
 
         $tenderedByInfo = $obj->getName($uid);
-        $tenderedBy = $tenderedByInfo["rN"];
+        $tenderedBy = ($tenderedByInfo !== null) ? $tenderedByInfo["rN"] : 'Unknown';
         $refNo = '----';
         $subtotal = '----';
         $total = '----';

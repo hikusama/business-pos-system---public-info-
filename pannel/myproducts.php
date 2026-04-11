@@ -10,6 +10,7 @@ $isbaibing = validate($_SERVER['REQUEST_URI']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../image/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="../resources/fontawesome-free-5.15.4-web/css/all.css?v=<?php echo time(); ?>">
 
     <link rel="stylesheet" href="../resources/style.css?v=<?php echo time(); ?>">

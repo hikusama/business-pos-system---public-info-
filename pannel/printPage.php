@@ -14,6 +14,7 @@ if (!isset($_SESSION['openPrint'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../image/favicon.ico" type="image/x-icon">
     <script src="../UX/jquery-3.5.1.min.js?v=<?php echo time(); ?>"></script>
     <link rel="stylesheet" href="../resources/style.css?v=<?php echo time(); ?>">
     <style>

@@ -1,7 +1,7 @@
 <?php
-include '../Connection/dbh.php';
-include '../Model/classModel.php';
-include '../Controller/Logincontroller.php';
+include __DIR__ . '/../connection/dbh.php';
+include __DIR__ . '/../Model/classModel.php';
+include __DIR__ . '/../Controller/Logincontroller.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['submit'])) {

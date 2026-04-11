@@ -20,7 +20,7 @@ class PublicProductController extends Connection {
             $offset = ($page - 1) * $limit;
             
             // Get total count
-            $countStmt = $pdo->prepare("SELECT COUNT(*) as total FROM products WHERE availability = 'available'");
+            $countStmt = $pdo->prepare("SELECT COUNT(*) as total FROM products");
             $countStmt->execute();
             $countResult = $countStmt->fetch();
             $total = (int)$countResult['total'];
@@ -31,7 +31,6 @@ class PublicProductController extends Connection {
                 SELECT p.productID, p.name, p.price, p.category_id, p.availability, c.category_name
                 FROM products p
                 LEFT JOIN category c ON p.category_id = c.category_id
-                WHERE p.availability = 'available'
                 ORDER BY p.productID DESC
                 LIMIT :limit OFFSET :offset
             ");
@@ -76,7 +75,7 @@ class PublicProductController extends Connection {
                 SELECT p.productID, p.name, p.price, p.category_id, p.availability, c.category_name
                 FROM products p
                 LEFT JOIN category c ON p.category_id = c.category_id
-                WHERE p.productID = :id AND p.availability = 'available'
+                WHERE p.productID = :id  
             ");
             
             $stmt->bindValue(':id', (int)$productID, PDO::PARAM_INT);
@@ -110,7 +109,7 @@ class PublicProductController extends Connection {
             // Get total count
             $countStmt = $pdo->prepare("
                 SELECT COUNT(*) as total FROM products 
-                WHERE category_id = :cat_id AND availability = 'available'
+                WHERE category_id = :cat_id 
             ");
             $countStmt->bindValue(':cat_id', $categoryID, PDO::PARAM_INT);
             $countStmt->execute();
@@ -123,7 +122,7 @@ class PublicProductController extends Connection {
                 SELECT p.productID, p.name, p.price, p.category_id, p.availability, c.category_name
                 FROM products p
                 LEFT JOIN category c ON p.category_id = c.category_id
-                WHERE p.category_id = :cat_id AND p.availability = 'available'
+                WHERE p.category_id = :cat_id 
                 ORDER BY p.productID DESC
                 LIMIT :limit OFFSET :offset
             ");

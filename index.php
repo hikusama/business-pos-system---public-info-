@@ -1,24 +1,24 @@
 <?php
 // Session security and initialization
-require_once 'function.php';
+require_once __DIR__ . '/function.php';
 start_secure_session();
 
 // Check if user is logged in
-if (isset($_SESSION['username'])) {
-    // User is already logged in, check their role and redirect
-    if ($_SESSION['role'] === 'Admin') {
-        header('Location: /pannel/overview.php');
-        exit;
-    } elseif ($_SESSION['role'] === 'Employee') {
-        header('Location: /pannel/cashier.php');
-        exit;
+if (isset($_SESSION['userName']) && isset($_SESSION['userRole'])) {
+    // User is already logged in, redirect to their dashboard immediately
+    if ($_SESSION['userRole'] === 'Admin') {
+        header('Location: pannel/overview.php', true, 302);
+        exit();
+    } elseif ($_SESSION['userRole'] === 'Employee') {
+        header('Location: pannel/cashier.php', true, 302);
+        exit();
     }
 }
 
 // If not logged in, show login form
-require_once 'Connection/dbh.php';
-require_once 'Model/classModel.php';
-require_once 'Controller/Logincontroller.php';
+require_once __DIR__ . '/connection/dbh.php';
+require_once __DIR__ . '/Model/classModel.php';
+require_once __DIR__ . '/Controller/Logincontroller.php';
 
 $error = '';
 if (isset($_GET['error'])) {
@@ -38,11 +38,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $role = $login->loginUser();
 
             if ($role === 'Admin') {
-                header('Location: /pannel/overview.php');
-                exit;
+                header('Location: pannel/overview.php', true, 302);
+                exit();
             } elseif ($role === 'Employee') {
-                header('Location: /pannel/cashier.php');
-                exit;
+                header('Location: pannel/cashier.php', true, 302);
+                exit();
             } else {
                 $error = 'Invalid username or password.';
             }
@@ -55,9 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Chef Jose - Premium POS System Login">
+    <meta name="description" content="St Rocks Coffee House - Staff POS System Login">
     <meta name="theme-color" content="#1a1a1a">
-    <title>Chef Jose - Staff Login</title>
+    <title>St Rocks Coffee House - Staff Login</title>
+    <link rel="icon" href="image/favicon.ico" type="image/x-icon">
     <style>
         * {
             margin: 0;
@@ -90,8 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .logo {
-            width: 60px;
-            height: 60px;
+            height: 118px;
             margin: 0 auto 16px;
             object-fit: contain;
         }
@@ -206,8 +206,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <div class="login-container">
         <div class="login-header">
-            <img src="image/logo.png" alt="Chef Jose" class="logo">
-            <h1>CHEF JOSE</h1>
+            <img src="image/logoround.png" alt="St Rocks Coffee House" class="logo">
+            <h1>ST ROCKS COFFEE HOUSE</h1>
             <p>Staff Login</p>
         </div>
 

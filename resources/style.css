@@ -13,7 +13,10 @@
     color: rgb(199, 199, 199);
 }
 
-
+html{
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 #ffffff;
+}
 .dark_mode .middle_side {
     background-color: #1F1F1F;
     background-image: radial-gradient(rgb(255, 255, 255) 0.5px, #1F1F1F 0.5px);

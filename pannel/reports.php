@@ -9,6 +9,7 @@ $isbaibing = validate($_SERVER['REQUEST_URI']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../image/favicon.ico" type="image/x-icon">
 
     <script src="../UX/node_modules/chart.js/dist/chart.umd.js?v=<?php echo time(); ?>"></script>
     <script src="../UX/jquery-3.5.1.min.js?v=<?php echo time(); ?>"></script>
