@@ -51,42 +51,51 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-logo">
-                <a href="index.php">
-                    <img src="image/logo.png" alt="Chef Jose Logo" class="logo-img">
-                    <span>Chef Jose</span>
-                </a>
+                <img src="image/logo.png" alt="Chef Jose" class="logo-img">
+                <span class="brand-name">CHEF JOSE</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span><span></span><span></span>
             </div>
             <ul class="nav-menu">
                 <li><a href="index.php" class="nav-link">Home</a></li>
-                <li><a href="products.php" class="nav-link active">Products</a></li>
+                <li><a href="products.php" class="nav-link active">Menu</a></li>
                 <li><a href="about.php" class="nav-link">About</a></li>
-                <li><a href="../index.php" class="nav-link btn-login">Login</a></li>
+                <li><a href="login.php" class="nav-link nav-login">Login</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Products Section -->
-    <div class="products-container">
-        <div class="sidebar">
-            <h3>Categories</h3>
-            <ul class="category-filter">
-                <li><a href="products.php" class="<?php echo !$categoryFilter ? 'active' : ''; ?>">All Products</a></li>
-                <?php foreach ($categories as $cat): ?>
-                    <li>
-                        <a href="products.php?category=<?php echo urlencode($cat['category_id']); ?>" 
-                           class="<?php echo ($categoryFilter == $cat['category_id']) ? 'active' : ''; ?>">
-                            <?php echo htmlspecialchars($cat['category_name']); ?>
-                        </a>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
+    <div class="products-wrapper">
+        <div class="page-hero">
+            <h1>Our Complete Menu</h1>
+            <p>Discover our curated selection of premium beverages and cuisine</p>
         </div>
 
-        <div class="main-content">
-            <div class="page-header">
-                <h1><?php echo $categoryFilter ? 'Category: ' . htmlspecialchars(array_search($categoryFilter, array_column($categories, 'category_id')) !== false ? $categories[array_search($categoryFilter, array_column($categories, 'category_id'))]['category_name'] : 'Products') : 'Our Menu'; ?></h1>
-                <p>Browse our complete selection of premium menu items</p>
-            </div>
+        <div class="container products-container">
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <h3>Filter by Category</h3>
+                    <div class="category-filter">
+                        <a href="products.php" class="filter-item <?php echo !$categoryFilter ? 'active' : ''; ?>">
+                            <i class="fas fa-th"></i> All Products
+                        </a>
+                        <?php foreach ($categories as $cat): ?>
+                            <a href="products.php?category=<?php echo urlencode($cat['category_id']); ?>" 
+                               class="filter-item <?php echo ($categoryFilter == $cat['category_id']) ? 'active' : ''; ?>">
+                                <i class="fas fa-circle"></i> <?php echo htmlspecialchars($cat['category_name']); ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2><?php echo $categoryFilter ? 'Category: ' . htmlspecialchars(array_search($categoryFilter, array_column($categories, 'category_id')) !== false ? $categories[array_search($categoryFilter, array_column($categories, 'category_id'))]['category_name'] : 'Products') : 'All Menu Items'; ?></h2>
+                    <p class="subtitle">Explore our premium selection</p>
+                </div>
 
             <?php if (!empty($products)): ?>
                 <div class="products-grid">
