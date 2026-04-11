@@ -18,14 +18,12 @@ if (!function_exists('start_secure_session')) {
                 'cookie_secure'   => false,        // Cookies sent only over HTTP
                 'cookie_httponly' => true,        // Prevent JavaScript from accessing cookies
                 'use_strict_mode' => true,        // Reject invalid session IDs
-                'use_only_cookies' => true,       // Disallow session ID in URLs
-                'sid_length'      => 64,          // Long session IDs
-                'sid_bits_per_character' => 6     // Stronger session IDs
+                'use_only_cookies' => true        // Disallow session ID in URLs
             ]);
         }
 
-        // Regenerate session ID periodically
-        if (!isset($_SESSION['initialized'])) {
+        // Regenerate session ID periodically (only if session is active)
+        if (session_status() === PHP_SESSION_ACTIVE && !isset($_SESSION['initialized'])) {
             session_regenerate_id(true); // Regenerate and delete old session
             $_SESSION['initialized'] = true;
         }

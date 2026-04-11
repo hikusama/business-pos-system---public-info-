@@ -1,9 +1,11 @@
 <?php
 // Landing Page - Public Entry Point
+// Session is initialized in function.php via start_secure_session()
+require_once '../function.php';
+
 header('X-UA-Compatible: IE=edge');
 header('X-Content-Type-Options: nosniff');
 
-require_once '../function.php';
 require_once '../Controller/publicProductController.php';
 
 // Get featured products for landing page
@@ -56,7 +58,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="products.php" class="nav-link">Products</a></li>
                 <li><a href="about.php" class="nav-link">About</a></li>
-                <li><a href="../index.php" class="nav-link btn-login">Login</a></li>
+                <li><a href="login.php" class="nav-link btn-login">Login</a></li>
             </ul>
         </div>
     </nav>
