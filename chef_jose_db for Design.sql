@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Jan 10, 2025 at 06:22 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Host: db:3306
+-- Generation Time: Apr 11, 2026 at 03:06 AM
+-- Server version: 9.6.0
+-- PHP Version: 8.3.26
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,9 +28,9 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `admin` (
-  `adminID` int(11) NOT NULL,
-  `userID` int(11) DEFAULT NULL,
-  `name` varchar(250) DEFAULT NULL
+  `adminID` int NOT NULL,
+  `userID` int DEFAULT NULL,
+  `name` varchar(250) COLLATE utf8mb4_general_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -40,8 +40,8 @@ CREATE TABLE `admin` (
 --
 
 CREATE TABLE `category` (
-  `category_id` int(11) NOT NULL,
-  `category_name` varchar(100) DEFAULT NULL
+  `category_id` int NOT NULL,
+  `category_name` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -51,12 +51,12 @@ CREATE TABLE `category` (
 --
 
 CREATE TABLE `combo` (
-  `comboID` int(11) NOT NULL,
+  `comboID` int NOT NULL,
   `displayPic` longblob NOT NULL,
-  `comboName` varchar(250) DEFAULT NULL,
-  `comboCode` varchar(250) DEFAULT NULL,
-  `comboPrice` int(11) NOT NULL,
-  `availability` varchar(20) NOT NULL DEFAULT 'Not-available'
+  `comboName` varchar(250) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `comboCode` varchar(250) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `comboPrice` int NOT NULL,
+  `availability` varchar(20) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'Not-available'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -66,9 +66,9 @@ CREATE TABLE `combo` (
 --
 
 CREATE TABLE `comboitems` (
-  `comboItemID` int(11) NOT NULL,
-  `comboID` int(11) DEFAULT NULL,
-  `productID` int(11) DEFAULT NULL
+  `comboItemID` int NOT NULL,
+  `comboID` int DEFAULT NULL,
+  `productID` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -78,16 +78,16 @@ CREATE TABLE `comboitems` (
 --
 
 CREATE TABLE `employees` (
-  `employeeID` int(11) NOT NULL,
-  `userID` int(11) DEFAULT NULL,
-  `profilePic` mediumblob DEFAULT NULL,
-  `fName` varchar(100) DEFAULT NULL,
-  `mName` varchar(100) DEFAULT NULL,
-  `lName` varchar(100) DEFAULT NULL,
-  `age` int(11) DEFAULT NULL,
+  `employeeID` int NOT NULL,
+  `userID` int DEFAULT NULL,
+  `profilePic` mediumblob,
+  `fName` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `mName` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `lName` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `age` int DEFAULT NULL,
   `birthdate` date DEFAULT NULL,
-  `address` varchar(255) DEFAULT NULL,
-  `contactno` bigint(15) DEFAULT NULL
+  `address` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `contactno` bigint DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -97,13 +97,13 @@ CREATE TABLE `employees` (
 --
 
 CREATE TABLE `orderitems` (
-  `orderItemId` int(11) NOT NULL,
-  `ref_no` bigint(25) NOT NULL,
-  `itemType` varchar(20) DEFAULT 'product',
-  `productID` int(11) DEFAULT NULL,
-  `comboID` int(11) DEFAULT NULL,
-  `quantity` int(11) DEFAULT NULL,
-  `unitPrice` int(11) DEFAULT NULL
+  `orderItemId` int NOT NULL,
+  `ref_no` bigint NOT NULL,
+  `itemType` varchar(20) COLLATE utf8mb4_general_ci DEFAULT 'product',
+  `productID` int DEFAULT NULL,
+  `comboID` int DEFAULT NULL,
+  `quantity` int DEFAULT NULL,
+  `unitPrice` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -113,19 +113,19 @@ CREATE TABLE `orderitems` (
 --
 
 CREATE TABLE `orders` (
-  `orderID` int(11) NOT NULL,
-  `ref_no` bigint(25) NOT NULL,
-  `orderDate` date,
-  `orderTime` varchar(10),
-  `userID` int(11) DEFAULT NULL,
-  `tendered` int(11) DEFAULT NULL,
-  `subtotal` int(11) DEFAULT NULL,
-  `totalAmount` double DEFAULT NULL,
-  `paymentMethod` varchar(100) DEFAULT 'Cash',
-  `gcashAccountName` varchar(50) DEFAULT NULL,
-  `gcashAccountNo` varchar(50) DEFAULT NULL,
-  `discountType` varchar(250) DEFAULT NULL,
-  `discount` int(10) DEFAULT 0
+  `orderID` int NOT NULL,
+  `ref_no` bigint NOT NULL,
+  `orderDate` date DEFAULT NULL,
+  `orderTime` varchar(10) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `userID` int DEFAULT NULL,
+  `tendered` int DEFAULT NULL,
+  `subtotal` decimal(10,2) DEFAULT NULL,
+  `totalAmount` decimal(10,2) DEFAULT NULL,
+  `paymentMethod` varchar(100) COLLATE utf8mb4_general_ci DEFAULT 'Cash',
+  `gcashAccountName` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `gcashAccountNo` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `discountType` varchar(250) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `discount` int DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -135,13 +135,25 @@ CREATE TABLE `orders` (
 --
 
 CREATE TABLE `products` (
-  `productID` int(11) NOT NULL,
-  `category_id` int(11) NOT NULL,
-  `name` text DEFAULT NULL,
-  `price` int(11) DEFAULT NULL,
-  `displayPic` longblob DEFAULT NULL,
-  `availability` varchar(20) DEFAULT 'Not-available'
+  `productID` int NOT NULL,
+  `category_id` int NOT NULL,
+  `name` text COLLATE utf8mb4_general_ci,
+  `price` int DEFAULT NULL,
+  `displayPic` longblob,
+  `availability` varchar(20) COLLATE utf8mb4_general_ci DEFAULT 'Not-available'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sessions`
+--
+
+CREATE TABLE `sessions` (
+  `sessionID` int NOT NULL,
+  `userID` int NOT NULL,
+  `sessionToken` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -150,25 +162,17 @@ CREATE TABLE `products` (
 --
 
 CREATE TABLE `user` (
-  `userID` int(11) NOT NULL,
-  `userRole` varchar(50) DEFAULT NULL,
-  `userName` varchar(100) DEFAULT NULL,
-  `email` varchar(100) DEFAULT NULL,
-  `password` varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-
-CREATE TABLE `sessions` (
-  `sessionID` int NOT NULL,
   `userID` int NOT NULL,
-  `sessionToken` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `userRole` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `userName` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `email` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `password` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Indexes for dumped tables
 --
 
- 
 --
 -- Indexes for table `admin`
 --
@@ -217,8 +221,8 @@ ALTER TABLE `orderitems`
 --
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`orderID`),
-  ADD KEY `employeeID` (`userID`),
-  ADD KEY `ref_ibfk` (`ref_no`);
+  ADD UNIQUE KEY `ref_ibfk_2` (`ref_no`),
+  ADD KEY `ref_ibfk_1` (`userID`);
 
 --
 -- Indexes for table `products`
@@ -226,6 +230,13 @@ ALTER TABLE `orders`
 ALTER TABLE `products`
   ADD PRIMARY KEY (`productID`),
   ADD KEY `cat_id` (`category_id`);
+
+--
+-- Indexes for table `sessions`
+--
+ALTER TABLE `sessions`
+  ADD PRIMARY KEY (`sessionID`),
+  ADD KEY `user_ss` (`userID`);
 
 --
 -- Indexes for table `user`
@@ -242,55 +253,61 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `admin`
 --
 ALTER TABLE `admin`
-  MODIFY `adminID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `adminID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
-  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `category_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `combo`
 --
 ALTER TABLE `combo`
-  MODIFY `comboID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `comboID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `comboitems`
 --
 ALTER TABLE `comboitems`
-  MODIFY `comboItemID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `comboItemID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `employees`
 --
 ALTER TABLE `employees`
-  MODIFY `employeeID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `employeeID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `orderitems`
 --
 ALTER TABLE `orderitems`
-  MODIFY `orderItemId` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `orderItemId` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `orderID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `orderID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `productID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `productID` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sessions`
+--
+ALTER TABLE `sessions`
+  MODIFY `sessionID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `userID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `userID` int NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
@@ -319,7 +336,7 @@ ALTER TABLE `employees`
 -- Constraints for table `orderitems`
 --
 ALTER TABLE `orderitems`
-  ADD CONSTRAINT `combo_ibfk` FOREIGN KEY (`comboID`) REFERENCES `combo` (`comboID`) ON DELETE CASCADE ON UPDATE NO ACTION,
+  ADD CONSTRAINT `combo_ibfk` FOREIGN KEY (`comboID`) REFERENCES `combo` (`comboID`) ON DELETE CASCADE,
   ADD CONSTRAINT `orderitems_ibfk_1` FOREIGN KEY (`productID`) REFERENCES `products` (`productID`) ON DELETE CASCADE,
   ADD CONSTRAINT `ref_bfk_2` FOREIGN KEY (`ref_no`) REFERENCES `orders` (`ref_no`) ON DELETE CASCADE;
 
@@ -336,29 +353,10 @@ ALTER TABLE `products`
   ADD CONSTRAINT `cat_id` FOREIGN KEY (`category_id`) REFERENCES `category` (`category_id`) ON DELETE CASCADE;
 
 --
--- Indexes for table `sessions`
---
-ALTER TABLE `sessions`
-  ADD PRIMARY KEY (`sessionID`),
-  ADD KEY `user_ss` (`userID`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `sessions`
---
-ALTER TABLE `sessions`
-  MODIFY `sessionID` int NOT NULL AUTO_INCREMENT;
- 
-
---
 -- Constraints for table `sessions`
 --
 ALTER TABLE `sessions`
-  ADD  `user_ss` FOREIGN KEY (`userID`) REFERENCES `user` (`userID`) ON DELETE CASCADE ON UPDATE RESTRICT;
---
+  ADD CONSTRAINT `user_ss` FOREIGN KEY (`userID`) REFERENCES `user` (`userID`) ON DELETE CASCADE ON UPDATE RESTRICT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
