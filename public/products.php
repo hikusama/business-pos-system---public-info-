@@ -1,0 +1,183 @@
+<?php
+// Products Listing Page
+require_once '../function.php';
+require_once '../Controller/publicProductController.php';
+
+$controller = new PublicProductController();
+
+// Get current page from query parameter
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$page = max(1, $page);
+
+// Get category filter if provided
+$categoryFilter = isset($_GET['category']) ? (int)$_GET['category'] : null;
+
+// Get products
+if ($categoryFilter) {
+    $result = $controller->getProductsByCategory($categoryFilter, $page, 12);
+} else {
+    $result = $controller->getPaginatedProducts($page, 12);
+}
+
+$products = $result['success'] ? $result['data'] : [];
+$pagination = $result['success'] ? $result['pagination'] : [];
+
+// Get all categories for filter
+$categoriesResult = $controller->getAllCategories();
+$categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our complete menu at Chef Jose. High-quality products and beverages.">
+    <meta name="keywords" content="menu, products, food, drinks, cafe, restaurant">
+    <meta name="author" content="Chef Jose">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Chef Jose - Product Menu">
+    <meta property="og:description" content="Browse our complete menu of premium products and beverages">
+    <meta property="og:type" content="website">
+    
+    <title>Products - Chef Jose Restaurant & Cafe</title>
+    <link rel="canonical" href="<?php echo isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http'; ?>://<?php echo $_SERVER['HTTP_HOST']; ?>/public/products.php">
+    
+    <link rel="stylesheet" href="resources/products.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="resources/fontawesome-free-5.15.4-web/css/all.css?v=<?php echo time(); ?>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="index.php">
+                    <img src="image/logo.png" alt="Chef Jose Logo" class="logo-img">
+                    <span>Chef Jose</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.php" class="nav-link">Home</a></li>
+                <li><a href="products.php" class="nav-link active">Products</a></li>
+                <li><a href="about.php" class="nav-link">About</a></li>
+                <li><a href="../index.php" class="nav-link btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Products Section -->
+    <div class="products-container">
+        <div class="sidebar">
+            <h3>Categories</h3>
+            <ul class="category-filter">
+                <li><a href="products.php" class="<?php echo !$categoryFilter ? 'active' : ''; ?>">All Products</a></li>
+                <?php foreach ($categories as $cat): ?>
+                    <li>
+                        <a href="products.php?category=<?php echo urlencode($cat['category_id']); ?>" 
+                           class="<?php echo ($categoryFilter == $cat['category_id']) ? 'active' : ''; ?>">
+                            <?php echo htmlspecialchars($cat['category_name']); ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1><?php echo $categoryFilter ? 'Category: ' . htmlspecialchars(array_search($categoryFilter, array_column($categories, 'category_id')) !== false ? $categories[array_search($categoryFilter, array_column($categories, 'category_id'))]['category_name'] : 'Products') : 'Our Menu'; ?></h1>
+                <p>Browse our complete selection of premium menu items</p>
+            </div>
+
+            <?php if (!empty($products)): ?>
+                <div class="products-grid">
+                    <?php foreach ($products as $product): ?>
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-utensils"></i>
+                                <span class="badge">Available</span>
+                            </div>
+                            <div class="product-details">
+                                <h3><?php echo htmlspecialchars($product['name']); ?></h3>
+                                <p class="category"><?php echo htmlspecialchars($product['category_name'] ?? 'Menu Item'); ?></p>
+                                <p class="price">₱<?php echo number_format($product['price'], 2); ?></p>
+                                <small class="product-id">Product ID: <?php echo $product['productID']; ?></small>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <!-- Pagination -->
+                <?php if ($pagination['total_pages'] > 1): ?>
+                    <div class="pagination">
+                        <?php if ($pagination['has_prev']): ?>
+                            <a href="products.php?page=<?php echo $pagination['current_page'] - 1; ?><?php echo $categoryFilter ? '&category=' . urlencode($categoryFilter) : ''; ?>" class="btn-page">&laquo; Previous</a>
+                        <?php else: ?>
+                            <span class="btn-page disabled">&laquo; Previous</span>
+                        <?php endif; ?>
+
+                        <div class="page-numbers">
+                            <?php 
+                            $start = max(1, $pagination['current_page'] - 2);
+                            $end = min($pagination['total_pages'], $pagination['current_page'] + 2);
+                            
+                            for ($i = $start; $i <= $end; $i++): 
+                            ?>
+                                <a href="products.php?page=<?php echo $i; ?><?php echo $categoryFilter ? '&category=' . urlencode($categoryFilter) : ''; ?>" 
+                                   class="page-num <?php echo ($i == $pagination['current_page']) ? 'active' : ''; ?>">
+                                    <?php echo $i; ?>
+                                </a>
+                            <?php endfor; ?>
+                        </div>
+
+                        <?php if ($pagination['has_next']): ?>
+                            <a href="products.php?page=<?php echo $pagination['current_page'] + 1; ?><?php echo $categoryFilter ? '&category=' . urlencode($categoryFilter) : ''; ?>" class="btn-page">Next &raquo;</a>
+                        <?php else: ?>
+                            <span class="btn-page disabled">Next &raquo;</span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="pagination-info">
+                        <p>Showing <?php echo (($pagination['current_page'] - 1) * $pagination['items_per_page'] + 1); ?> to <?php echo min($pagination['current_page'] * $pagination['items_per_page'], $pagination['total_items']); ?> of <?php echo $pagination['total_items']; ?> products</p>
+                    </div>
+                <?php endif; ?>
+
+            <?php else: ?>
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h2>No Products Found</h2>
+                    <p>Sorry, no products are currently available in this category.</p>
+                    <a href="products.php" class="btn btn-primary">View All Products</a>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Chef Jose</h4>
+                <p>Premium Restaurant & Cafe Management System</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="products.php">Products</a></li>
+                    <li><a href="about.php">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@chefJose.com</p>
+                <p>Phone: +63-XXX-XXXX</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Chef Jose. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="resources/products.js?v=<?php echo time(); ?>"></script>
+</body>
+</html>

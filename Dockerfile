@@ -1,12 +1,34 @@
-# Use the official PHP image
-FROM php:apache
+# Use stable PHP 8.2 with Apache
+FROM php:8.2.17-apache-bookworm
 
-# Install the PDO MySQL extension
-RUN docker-php-ext-install pdo pdo_mysql
+# Install required system packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ssmtp \
+    mailutils \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy your application files (optional, if you want to add files directly in the image)
-# Uncomment the next line and adjust the path to your application
-# COPY ./path_to_your_app /var/www/html/
+# Install PHP extensions
+RUN docker-php-ext-install pdo pdo_mysql mysqli opcache
 
-# Ensure the Apache server has the correct permissions (if needed)
+# Enable Apache modules
+RUN a2enmod rewrite \
+    && a2enmod headers \
+    && a2enmod ssl
+
+# Copy Apache configuration for proper rewrite rules
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
+
+# Set proper permissions
 RUN chown -R www-data:www-data /var/www/html
+
+# Set timezone
+ENV TZ=UTC
+
+# Expose ports
+EXPOSE 80 443
+
+# Start Apache
+CMD ["apache2-foreground"]

@@ -1,60 +1,83 @@
+version: '3.8'
+
 services:
   www:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: test_docker-www-1
+    container_name: chef_jose_www
+    restart: unless-stopped
     volumes:
-      - ./:/var/www/html  # Mount only your source code
+      - ./:/var/www/html
     ports:
       - "80:80"
-      # Uncomment 443 if you're using HTTPS
-      # - "443:443"
+      - "443:443"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - mynetwork
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/public/index.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
   db:
-    image: mysql:latest
-    container_name: test_docker-db-1
+    image: mysql:8.0.35-debian
+    container_name: chef_jose_db
+    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root  # Set a root password (important for security)
+      MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: chef_jose_db
       MYSQL_USER: chefjose
       MYSQL_PASSWORD: chefjose4545
       MYSQL_INITDB_SKIP_TZINFO: 1
     volumes:
-      - db_data:/var/lib/mysql  # Use a named volume to persist DB data
-    # Expose ports if needed (for debugging):
-    # ports:
-    #   - "3306:3306"
+      - db_data:/var/lib/mysql
+      - ./pos_db.sql:/docker-entrypoint-initdb.d/pos_db.sql
+    ports:
+      - "3306:3306"
     networks:
       - mynetwork
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: test_docker-phpmyadmin-1
+    image: phpmyadmin:5.2.1
+    container_name: chef_jose_phpmyadmin
+    restart: unless-stopped
     ports:
       - "8002:80"
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
+      PMA_USER: chefjose
+      PMA_PASSWORD: chefjose4545
       UPLOAD_LIMIT: 100M
       MEMORY_LIMIT: 2GB
       PHP_UPLOAD_MAX_FILESIZE: 100M
       POST_MAX_SIZE: 100M
-      SESSION_COOKIE_SECURE: "false"  # Allow non-secure cookies, adjust if using HTTPS
-      # Optional useful options:
-      # PMA_ARBITRARY: 1  # Allow connecting to any server
-      # COMPRESSION: gzip  # Enable gzip compression
+      SESSION_COOKIE_SECURE: "false"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - mynetwork
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
 
 volumes:
-  db_data:  # Define the named volume for database persistence
+  db_data:
 
 networks:
   mynetwork:

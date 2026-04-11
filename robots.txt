@@ -1,0 +1,43 @@
+# Chef Jose - Robots.txt for SEO
+# Specifies crawling rules for search engine bots
+
+User-agent: *
+Allow: /public/
+Allow: /resources/
+Allow: /image/
+Disallow: /connection/
+Disallow: /Controller/
+Disallow: /Views/
+Disallow: /Model/
+Disallow: /pannel/
+Disallow: /migrations/
+Disallow: /docker/
+Disallow: /index.php
+Disallow: /?
+Disallow: /*?*
+Disallow: *.php
+Disallow: /function.php
+
+# Specific bots
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+# Sitemap location
+Sitemap: /sitemap.xml
+
+# Admin section protection
+User-agent: *
+Disallow: /admin/
+Disallow: /pannel/
