@@ -27,7 +27,7 @@ require_once '../function.php';
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-logo">
-                <img src="image/logo.png" alt="Chef Jose" class="logo-img">
+                <img src="../image/logo.png" alt="Chef Jose" class="logo-img">
                 <span class="brand-name">CHEF JOSE</span>
             </div>
             <div class="nav-toggle" id="navToggle">
@@ -37,7 +37,7 @@ require_once '../function.php';
                 <li><a href="index.php" class="nav-link">Home</a></li>
                 <li><a href="products.php" class="nav-link">Menu</a></li>
                 <li><a href="about.php" class="nav-link active">About</a></li>
-                <li><a href="login.php" class="nav-link nav-login">Login</a></li>
+                <li><a href="../index.php" class="nav-link nav-login">Login</a></li>
             </ul>
         </div>
     </nav>
