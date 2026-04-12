@@ -231,8 +231,8 @@ INSERT INTO `products` (`productID`, `category_id`, `name`, `price`, `displayPic
 CREATE TABLE `sessions` (
   `sessionID` int NOT NULL,
   `userID` int NOT NULL,
-  `sessionToken` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `sessionToken` varchar(150) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ;
 
 -- --------------------------------------------------------
 

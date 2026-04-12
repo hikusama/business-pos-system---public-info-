@@ -36,14 +36,11 @@ if (!function_exists('start_secure_session')) {
         }
         $_SESSION['last_activity'] = time(); // Update last activity time
 
-        // Validate session integrity
-        if (!isset($_SESSION['ip_address'])) {
-            $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR']; // Store IP address
-            $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT']; // Store user agent
-        } elseif (
-            $_SESSION['ip_address'] !== $_SERVER['REMOTE_ADDR'] ||
-            $_SESSION['user_agent'] !== $_SERVER['HTTP_USER_AGENT']
-        ) {
+        // Validate session integrity - only check user agent, not IP (to support ngrok tunneling)
+        if (!isset($_SESSION['user_agent'])) {
+            $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT']; // Store user agent only
+        } elseif ($_SESSION['user_agent'] !== $_SERVER['HTTP_USER_AGENT']) {
+            // Only destroy session if user agent changes (indicates different browser/device)
             session_unset();
             session_destroy();
             header("Location: ../../index.php");

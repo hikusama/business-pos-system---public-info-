@@ -18,6 +18,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,10 +31,10 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
     <meta name="theme-color" content="#1a1a1a">
     <title>St Rocks Coffee House - Quality Coffee & Cozy Café</title>
     <link rel="icon" href="../image/favicon.ico" type="image/x-icon">
-    
     <link rel="stylesheet" href="resources/landing.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="resources/fontawesome-free-5.15.4-web/css/all.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../resources/fontawesome-free-5.15.4-web/css/all.css?v=<?php echo time(); ?>">
 </head>
+
 <body>
     <!-- Navigation -->
     <nav class="navbar">
@@ -56,11 +57,34 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
+    <section id="home" class="hero" data-status="closed">
+        <div class="sched-live">
+            <div class="circleCont">
+                <p class="circle"></p>
+                <div class="oph">
+                    <p>Open Hours</p> <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="hrs hidden">
+                <div class="headHrs">
+                    <h4 id="hrsStatus">Open Today Until:</h4>
+                    <p class="until" id="untilTime">8:00 PM</p>
+                </div>
+                <p id="mtth">Monday - Thursday: 10:00 AM - 9:00 PM</p>
+                <p id="fns">Friday & Sunday: 10:00 AM - 8:00 PM</p>
+                <p id="strd">Saturday: 2:00 PM - 8:30 PM</p>
+                <a href="https://www.facebook.com/STROCKSCOFFEE/" target="_blank" class="fb-link" id="fbLink">
+                    <i class="fab fa-facebook"></i> Check Our Updates
+                </a>
+            </div>
+        </div>
         <div class="hero-overlay"></div>
-        <div class="hero-content" >
-            <img src="resources/hty.png" alt="" >
-            <h1 class="hero-title">Welcome to St Rocks Coffee House</h1>
+        <div class="hero-content">
+            <img src="resources/hty.png" alt="">
+            <div id="isopen" class="op">
+                <p>We are open today</p>
+            </div>
+            <h1 class="hero-title">St Rocks Coffee House</h1>
             <p class="hero-subtitle">Experience rich, bold coffee and a relaxing atmosphere in our cozy café</p>
             <div class="hero-buttons">
                 <a href="products.php" class="btn btn-primary">Explore Menu</a>
@@ -76,22 +100,19 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                 <h2>Our Specialty Drinks</h2>
                 <p>Carefully crafted coffee and refreshments for the perfect café experience</p>
             </div>
-            
+
             <div class="products-grid">
                 <?php if (!empty($featuredProducts)): ?>
                     <?php foreach ($featuredProducts as $product): ?>
                         <div class="product-card">
                             <div class="product-image-wrapper">
-                                <?php 
-                                    // Try to find matching image from stockImg folder
-                                    $productName = strtolower(str_replace(' ', '', $product['name']));
-                                    $imagePath = "../image/stockImg/{$productName}.png";
-                                    $fallbackImage = "../image/stockImg/cappuccino.png";
+                                <?php
+                                // Try to find matching image from stockImg folder
+                                $productName = strtolower(str_replace(' ', '', $product['name']));
+                                $imagePath = "../image/stockImg/{$productName}.png";
+                                $fallbackImage = "../image/stockImg/cappuccino.png";
                                 ?>
                                 <img src="<?php echo $imagePath; ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" class="product-image" onerror="this.src='<?php echo $fallbackImage; ?>'">
-                                <div class="product-overlay">
-                                    <span class="view-label">View Details</span>
-                                </div>
                             </div>
                             <div class="product-info">
                                 <h3><?php echo htmlspecialchars($product['name']); ?></h3>
@@ -106,7 +127,7 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
                     <p class="no-products">Menu items coming soon...</p>
                 <?php endif; ?>
             </div>
-            
+
             <div class="section-cta">
                 <a href="products.php" class="btn btn-primary btn-lg">View Complete Menu</a>
             </div>
@@ -173,4 +194,5 @@ $categories = $categoriesResult['success'] ? $categoriesResult['data'] : [];
 
     <script src="resources/landing.js?v=<?php echo time(); ?>"></script>
 </body>
+
 </html>

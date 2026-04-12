@@ -18,11 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $role = $login->loginUser(); 
 
         if ($role === "Admin") {
-            header("Location: /pannel/overview.php");
+            header("Location: ../pannel/overview.php", true, 302);
         }else if ($role === "Employee"){
-            header("Location: /pannel/cashier.php");
+            header("Location: ../pannel/cashier.php", true, 302);
         }else{
-            header("Location: /pannel/404.php");
+            header("Location: ../pannel/404.php", true, 302);
         }
         exit();
     } else {

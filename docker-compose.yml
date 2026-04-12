@@ -8,8 +8,8 @@ services:
     volumes:
       - ./:/var/www/html
     ports:
-      - "80:80"
-      - "443:443"
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
     depends_on:
       db:
         condition: service_healthy
@@ -21,7 +21,15 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
-
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: chef_jose_tunnel
+    restart: unless-stopped
+    command: tunnel --url http://www:80
+    depends_on:
+      - www
+    networks:
+      - mynetwork
   db:
     image: mysql:8.0.35-debian
     container_name: chef_jose_db

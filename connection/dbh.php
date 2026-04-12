@@ -2,6 +2,8 @@
 
 class Connection {
   private $host = 'db';
+  // private $user = 'root';
+  // private $pass = '';
   private $user = 'chefjose';
   private $pass = 'chefjose4545';
   private $dbname = 'chef_jose_db'; 
