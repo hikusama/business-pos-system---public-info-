@@ -3,50 +3,62 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: chef_jose_www
+    container_name: chef_jose_www_unique
     restart: unless-stopped
     volumes:
       - ./:/var/www/html
-    ports:
-      - "0.0.0.0:80:80"
-      - "0.0.0.0:443:443"
+
+    # ❌ REMOVE public ports (prevents ALL conflicts)
+    expose:
+      - "80"
+
     depends_on:
       db:
         condition: service_healthy
+
     networks:
-      - mynetwork
+      - chefjose_net
+
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost/public/index.php"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 40s
+
   cloudflared:
     image: cloudflare/cloudflared:latest
-    container_name: chef_jose_tunnel
+    container_name: chef_jose_tunnel_unique
     restart: unless-stopped
     command: tunnel --url http://www:80
     depends_on:
       - www
     networks:
-      - mynetwork
+      - chefjose_net
+
   db:
     image: mysql:8.0.35-debian
-    container_name: chef_jose_db
+    container_name: chef_jose_db_unique
     restart: unless-stopped
+
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: chef_jose_db
       MYSQL_USER: chefjose
       MYSQL_PASSWORD: chefjose4545
       MYSQL_INITDB_SKIP_TZINFO: 1
+
     volumes:
-      - db_data:/var/lib/mysql
+      - chefjose_db_data:/var/lib/mysql
       - ./pos_db.sql:/docker-entrypoint-initdb.d/pos_db.sql
-    ports:
-      - "3306:3306"
+
+    # ❌ REMOVE public 3306
+    expose:
+      - "3306"
+
     networks:
-      - mynetwork
+      - chefjose_net
+
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
       interval: 10s
@@ -56,25 +68,26 @@ services:
 
   phpmyadmin:
     image: phpmyadmin:5.2.1
-    container_name: chef_jose_phpmyadmin
+    container_name: chef_jose_phpmyadmin_unique
     restart: unless-stopped
+
+    # ✅ UNIQUE PORT (no conflict)
     ports:
-      - "8002:80"
+      - "127.0.0.1:8102:80"
+
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
       PMA_USER: chefjose
       PMA_PASSWORD: chefjose4545
-      UPLOAD_LIMIT: 100M
-      MEMORY_LIMIT: 512M
-      PHP_UPLOAD_MAX_FILESIZE: 100M
-      POST_MAX_SIZE: 100M
-      SESSION_COOKIE_SECURE: "false"
+
     depends_on:
       db:
         condition: service_healthy
+
     networks:
-      - mynetwork
+      - chefjose_net
+
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost"]
       interval: 30s
@@ -83,8 +96,8 @@ services:
       start_period: 20s
 
 volumes:
-  db_data:
+  chefjose_db_data:
 
 networks:
-  mynetwork:
+  chefjose_net:
     driver: bridge
