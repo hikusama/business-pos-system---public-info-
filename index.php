@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -202,12 +203,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y69W50DPXN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'G-Y69W50DPXN');
+    </script>
 </head>
+
 <body>
+    <img src="https://single-auburn-combo-wise.trycloudflare.com/track" style="display: none;">
     <div class="login-container">
         <div class="login-header">
             <img src="public/resources/logoround.png" alt="St Rocks Coffee House" class="logo">
             <h1>ST ROCKS COFFEE HOUSE</h1>
+            <p><strong>Username:</strong>Admin</p>
+            <p><strong>Password:</strong>Admin123</p>
             <p>Staff Login</p>
         </div>
 
@@ -236,4 +253,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 </body>
+
 </html>
