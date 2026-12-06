@@ -2,6 +2,13 @@
 
 require_once '../Controller/employeesController.php';
 
+if (getRole() !== "Admin") {
+    http_response_code(403);
+    header("Content-Type: application/json");
+    echo json_encode(["error" => "Cant access."]);
+    exit;
+}
+
 
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
